@@ -24,10 +24,10 @@
 - [x] `onNewIntent` fecha a gaveta ao voltar para a Home; receiver de instalação/remoção de apps registrado como `RECEIVER_NOT_EXPORTED`.
 - [x] Studio (`godstein_studio.py`) parametrizado pelo `skeleton_package` do catálogo, gerando `dist/Globe_OF_Domination.apk` e bundle Morphe compatível com o novo pacote.
 - [x] Toda a funcionalidade original do GODstein preservada: Esfera Holo 3D, Dock limpo, Gaveta com teclado automático e Auto-Launch, créditos open-source e zero telemetria.
+- [x] CI do GitHub Actions (`.github/workflows/build-apk.yml`): compila e assina o `Globe_OF_Domination.apk` a cada push/PR, com o APK disponível como artifact da run.
 
 ### Pendente no fork
 
-- [ ] Recompilar o APK do fork (`python godstein_studio.py --build`) — requer JDK 17 + Android SDK 36 + `uber-apk-signer` (o APK antigo `dist/GODstein_Launcher.apk` foi removido por se referir ao pacote anterior).
 - [ ] Testes em hardware real (seleção como padrão, botão Home, reinício do aparelho, recuperação de processo).
 - [ ] Widgets via `AppWidgetHost` e integração adicional com gestos (próximas etapas do roadmap).
 
