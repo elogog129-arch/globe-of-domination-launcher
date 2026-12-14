@@ -1,4 +1,4 @@
-package com.ferzferaz.godstein;
+package com.globeofdomination.launcher;
 
 import android.app.Activity;
 import android.app.AlertDialog;
@@ -63,19 +63,19 @@ import java.util.Locale;
 import java.util.Set;
 
 /**
- * GODstein Launcher - Tela Inicial Modular
+ * Globe-OF Domination Launcher - Tela Inicial Modular (fork do GODstein Launcher de @ferzferaz)
  * Modo Esfera Holo 3D + Dock Limpo (sem barra de pesquisa fixa) + Gaveta com Auto-Launch.
- * Idealizado por @ferzferaz.
  */
 public class MainActivity extends Activity {
 
-    private static final String PREFS_NAME = "godstein_prefs";
+    private static final String PREFS_NAME = "globe_prefs";
     private static final String KEY_AUTO_LAUNCH = "auto_launch_enabled";
     private static final String KEY_AUTO_KEYBOARD = "auto_keyboard_enabled";
     private static final String KEY_AUTO_SPIN = "auto_spin_enabled";
     private static final String KEY_SHOW_LABELS = "show_labels_enabled";
     private static final String KEY_SHOW_DOCK = "show_dock_enabled";
     private static final String KEY_DOCK_PACKAGES = "dock_packages";
+    private static final String KEY_ASKED_DEFAULT_LAUNCHER = "asked_default_launcher";
 
     private SharedPreferences prefs;
     private float density;
@@ -146,7 +146,7 @@ public class MainActivity extends Activity {
         filter.addAction(Intent.ACTION_PACKAGE_REMOVED);
         filter.addAction(Intent.ACTION_PACKAGE_CHANGED);
         filter.addDataScheme("package");
-        registerReceiver(packageReceiver, filter);
+        registerReceiver(packageReceiver, filter, Context.RECEIVER_NOT_EXPORTED);
     }
 
     @Override
@@ -157,6 +157,43 @@ public class MainActivity extends Activity {
         mainHandler.postDelayed(clockTicker, 15000L);
         if (holoSphereView != null) {
             holoSphereView.invalidate();
+        }
+        maybeAskDefaultLauncher();
+    }
+
+    private void maybeAskDefaultLauncher() {
+        if (prefs.getBoolean(KEY_ASKED_DEFAULT_LAUNCHER, false)) return;
+        prefs.edit().putBoolean(KEY_ASKED_DEFAULT_LAUNCHER, true).apply();
+
+        new AlertDialog.Builder(this, android.R.style.Theme_DeviceDefault_Dialog_Alert)
+            .setTitle("Tornar o launcher padr\u00e3o?")
+            .setMessage("O Globe-OF Domination funciona como ambiente Home do Android. Defina-o como launcher padr\u00e3o para que ele apare\u00e7a sempre que voc\u00ea pressionar o bot\u00e3o Home.")
+            .setNegativeButton("Agora n\u00e3o", null)
+            .setPositiveButton("Definir agora", new android.content.DialogInterface.OnClickListener() {
+                @Override
+                public void onClick(android.content.DialogInterface dialog, int which) {
+                    openDefaultLauncherSettings();
+                }
+            })
+            .show();
+    }
+
+    private void openDefaultLauncherSettings() {
+        try {
+            startActivity(new Intent(Settings.ACTION_HOME_SETTINGS));
+        } catch (Exception e) {
+            Toast.makeText(this, "N\u00e3o foi poss\u00edvel abrir as configura\u00e7\u00f5es do launcher padr\u00e3o.", Toast.LENGTH_SHORT).show();
+        }
+    }
+
+    private void openWallpaperPicker() {
+        try {
+            String action = Build.VERSION.SDK_INT >= 27
+                ? Settings.ACTION_CHANGE_WALLPAPER
+                : Settings.ACTION_WALLPAPER_SETTINGS;
+            startActivity(new Intent(action));
+        } catch (Exception e) {
+            Toast.makeText(this, "N\u00e3o foi poss\u00edvel abrir o papel de parede.", Toast.LENGTH_SHORT).show();
         }
     }
 
@@ -252,7 +289,7 @@ public class MainActivity extends Activity {
         clockColumn.addView(dateView);
 
         TextView creditsBtn = new TextView(this);
-        creditsBtn.setText("⚡ GODstein");
+        creditsBtn.setText("⚡ Globe");
         creditsBtn.setTextColor(0xFF38BDF8);
         creditsBtn.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12);
         creditsBtn.setTypeface(Typeface.DEFAULT_BOLD);
@@ -960,6 +997,41 @@ public class MainActivity extends Activity {
             }
         });
 
+        // Acoes nativas do Android Home: launcher padrao e papel de parede
+        LinearLayout homeActionsRow = new LinearLayout(this);
+        homeActionsRow.setOrientation(LinearLayout.HORIZONTAL);
+        homeActionsRow.setGravity(Gravity.CENTER);
+        LinearLayout.LayoutParams actionsLp = new LinearLayout.LayoutParams(
+            ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        actionsLp.topMargin = dp(6);
+        homeActionsRow.setLayoutParams(actionsLp);
+
+        Button defaultBtn = new Button(this);
+        defaultBtn.setText("Definir como Launcher Padr\u00e3o");
+        defaultBtn.setTextSize(TypedValue.COMPLEX_UNIT_SP, 11);
+        defaultBtn.setAllCaps(false);
+        defaultBtn.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                openDefaultLauncherSettings();
+            }
+        });
+
+        Button wallpaperBtn = new Button(this);
+        wallpaperBtn.setText("Alterar Papel de Parede");
+        wallpaperBtn.setTextSize(TypedValue.COMPLEX_UNIT_SP, 11);
+        wallpaperBtn.setAllCaps(false);
+        wallpaperBtn.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                openWallpaperPicker();
+            }
+        });
+
+        homeActionsRow.addView(defaultBtn);
+        homeActionsRow.addView(wallpaperBtn);
+        container.addView(homeActionsRow);
+
         // Secao Creditos dos Projetos Open-Source Originais
         TextView creditsTitle = new TextView(this);
         creditsTitle.setText("CRÉDITOS & PROJETOS OPEN-SOURCE ORIGINAIS");
@@ -1026,7 +1098,7 @@ public class MainActivity extends Activity {
         }
 
         new AlertDialog.Builder(this, android.R.style.Theme_DeviceDefault_Dialog_Alert)
-            .setTitle("GODstein Launcher • Acervo & Créditos")
+            .setTitle("Globe-OF Domination • Acervo & Créditos")
             .setView(scroll)
             .setPositiveButton("Fechar", null)
             .show();

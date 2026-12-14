@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    package="com.ferzferaz.godstein"
-    android:versionCode="1"
-    android:versionName="1.0.0-godstein">
+    package="com.globeofdomination.launcher"
+    android:versionCode="2"
+    android:versionName="1.1.0-globe-of-domination">
 
     <uses-sdk
         android:minSdkVersion="26"
@@ -14,11 +14,11 @@
     <application
         android:allowBackup="true"
         android:icon="@drawable/ic_launcher"
-        android:label="GODstein Launcher"
-        android:theme="@style/GodsteinTheme">
+        android:label="Globe-OF Domination"
+        android:theme="@style/GlobeTheme">
 
         <activity
-            android:name="com.ferzferaz.godstein.MainActivity"
+            android:name="com.globeofdomination.launcher.MainActivity"
             android:exported="true"
             android:launchMode="singleTask"
             android:clearTaskOnLaunch="true"

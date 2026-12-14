@@ -1,10 +1,10 @@
 {
   "studio_name": "GODstein Modular Launcher Studio",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "curator": "ferzferax",
   "curator_github": "https://github.com/ferzferax",
-  "skeleton_package": "com.ferzferaz.godstein",
-  "skeleton_label": "GODstein Launcher",
+  "skeleton_package": "com.globeofdomination.launcher",
+  "skeleton_label": "Globe-OF Domination",
   "patches": [
     {
       "id": "holo-3d-sphere",

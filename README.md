@@ -15,6 +15,10 @@
 **GODstein** is an open-source modular Android launcher studio and clean skeleton APK builder created by **[@ferzferax](https://github.com/ferzferax)**.  
 It solves a common frustration among Android power users: loving one standout feature from a launcher (such as a **3D Holo Sphere**) while hating intrusive fixed search bars, broken drawer keyboards, bloatware, telemetry, or missing **Auto-Launch** search.
 
+> [!NOTE]
+> **Globe-OF Domination fork notice**  
+> This repository now carries the **Globe-OF Domination** launcher (`com.globeofdomination.launcher`), a fork of GODstein developed to be the device's primary **Android Home environment**. It keeps every GODstein module and adds native Home integration: one-tap **default launcher selection**, **wallpaper picker** access, and full state persistence across process death and device restarts. The compiled fork APK is `dist/Globe_OF_Domination.apk` (rebuild via `python godstein_studio.py --build`).
+
 Instead of being locked into a single bloated launcher, **GODstein Studio** lets you:
 1. **Inspect & Dissect (`Destrinchador`):** Analyze any Android APK to map permissions, telemetry/ad trackers, and modular UI patterns.
 2. **Curate a Patch Vault (`Acervo`):** Maintain a reusable JSON catalog of toggleable features and Morphe-compatible patch definitions with full open-source attribution.
@@ -72,17 +76,18 @@ flowchart LR
 
 ### Option A: Quick Install on Your Android Phone (Pre-Built APK)
 
-1. Download **`GODstein_Launcher.apk`** from the [GitHub Releases](https://github.com/ferzferax/GODstein-Modular-Launcher/releases) page (or from [`dist/GODstein_Launcher.apk`](dist/GODstein_Launcher.apk)).
+1. Download **`Globe_OF_Domination.apk`** (fork build) or **`GODstein_Launcher.apk`** (original) from the [GitHub Releases](https://github.com/ferzferax/GODstein-Modular-Launcher/releases) page (or from [`dist/Globe_OF_Domination.apk`](dist/Globe_OF_Domination.apk)).
 2. Transfer the APK to your Android phone (`Android 8.0+` / tested on **Samsung Galaxy S23 FE — Android 16 / One UI**) and tap to install, **or** install via ADB from your PC:
    ```bash
    adb install -r GODstein_Launcher.apk
    ```
 3. Press the **Home** button on your phone and select **GODstein Launcher** as your default home app.
-4. **Explore the Controls:**
+4. **Set as Default Launcher:** Press **Home** and choose **Globe-OF Domination** (or use the *Definir como Launcher Padrão* button inside the `⚡ Globe` panel). The launcher also offers this prompt on first run.
+5. **Explore the Controls:**
    - **Spin the Sphere:** Drag anywhere on the 3D Holo Sphere to rotate 360° with smooth inertia; tap any icon to launch.
    - **Customize Dock:** Long-press any app on the sphere, dock, or drawer to **Pin / Unpin** it in the bottom Dock.
    - **Open Instant Search Drawer:** Tap **`⋮⋮⋮`** on the dock or swipe up from the bottom bar. The keyboard opens immediately — start typing and when only 1 app matches, it launches automatically!
-   - **Live Toggles & GitHub Credits:** Tap **`⚡ GODstein`** (top-right) or double-tap empty space on the sphere to toggle *Auto-Launch*, *Auto-Keyboard*, *Holo Auto-Spin*, *App Labels*, *Dock Visibility*, and view clickable GitHub links to all credited projects.
+   - **Live Toggles, Wallpaper & GitHub Credits:** Tap **`⚡ Globe`** (top-right) or double-tap empty space on the sphere to toggle *Auto-Launch*, *Auto-Keyboard*, *Holo Auto-Spin*, *App Labels*, *Dock Visibility*, open the **wallpaper picker**, and view clickable GitHub links to all credited projects.
 
 ---
 
@@ -138,7 +143,7 @@ This automatically:
 1. Generates `skeleton/src/com/ferzferaz/godstein/BuildConfigPatches.java` from active vault entries and their GitHub credits.
 2. Exports the Morphe-compatible patch manifest to [`morphe_bundle/godstein-morphe-patches.json`](morphe_bundle/godstein-morphe-patches.json).
 3. Runs `aapt2 compile` -> `aapt2 link` -> `javac --release 11` -> `d8` -> `zip` merge -> `uber-apk-signer` (v2/v3 signatures + zipalign).
-4. Outputs the ready-to-install APK at `dist/GODstein_Launcher.apk`.
+4. Outputs the ready-to-install APK at `dist/Globe_OF_Domination.apk`.
 
 #### Step 6: Install Directly to Your Connected Android Device
 ```bash
@@ -160,7 +165,7 @@ GODstein-Modular-Launcher/
 ├── destrinchador/
 │   └── apk_analyzer.py          # Reverse-engineering APK inspector (AXML + DEX)
 ├── dist/
-│   └── GODstein_Launcher.apk    # Compiled, zipaligned & signed APK (v1.0.0)
+│   └── Globe_OF_Domination.apk  # Compiled, zipaligned & signed APK (v1.1.0)
 ├── morphe_bundle/
 │   └── godstein-morphe-patches.json  # Morphe-compatible patch bundle metadata
 ├── skeleton/

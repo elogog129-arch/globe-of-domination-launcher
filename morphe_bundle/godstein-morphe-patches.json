@@ -1,14 +1,14 @@
 {
   "schema": "morphe-patches-bundle/v1",
-  "bundleName": "GODstein Modular Launcher Patches",
+  "bundleName": "Globe-OF Domination Modular Launcher Patches",
   "author": "ferzferax",
   "authorGithub": "https://github.com/ferzferax",
-  "generatedAt": "2026-11-22T02:18:53.759506",
+  "generatedAt": "2026-12-14T04:21:04.418093",
   "compatiblePackages": [
     {
-      "name": "com.ferzferaz.godstein",
+      "name": "com.globeofdomination.launcher",
       "versions": [
-        "1.0.0-godstein"
+        "1.1.0-globe-of-domination"
       ]
     },
     {
@@ -30,7 +30,7 @@
         "github": "https://github.com/JaiminPatel345/AuraOrbit"
       },
       "compatiblePackages": [
-        "com.ferzferaz.godstein"
+        "com.globeofdomination.launcher"
       ]
     },
     {
@@ -44,7 +44,7 @@
         "github": "https://github.com/Esdex/Arcanum"
       },
       "compatiblePackages": [
-        "com.ferzferaz.godstein"
+        "com.globeofdomination.launcher"
       ]
     },
     {
@@ -58,7 +58,7 @@
         "github": "https://github.com/montafra/beam"
       },
       "compatiblePackages": [
-        "com.ferzferaz.godstein"
+        "com.globeofdomination.launcher"
       ]
     },
     {
@@ -72,7 +72,7 @@
         "github": "https://github.com/ferzferax"
       },
       "compatiblePackages": [
-        "com.ferzferaz.godstein"
+        "com.globeofdomination.launcher"
       ]
     },
     {
@@ -86,7 +86,7 @@
         "github": "https://github.com/BURG3R5/NotiFilter"
       },
       "compatiblePackages": [
-        "com.ferzferaz.godstein"
+        "com.globeofdomination.launcher"
       ]
     },
     {

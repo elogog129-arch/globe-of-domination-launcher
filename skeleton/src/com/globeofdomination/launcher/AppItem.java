@@ -1,4 +1,4 @@
-package com.ferzferaz.godstein;
+package com.globeofdomination.launcher;
 
 import android.graphics.Bitmap;
 import android.graphics.drawable.Drawable;

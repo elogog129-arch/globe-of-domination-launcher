@@ -1,13 +1,13 @@
-package com.ferzferaz.godstein;
+package com.globeofdomination.launcher;
 
 import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Configuracao modular gerada automaticamente pelo GODstein Studio em 2026-11-22T02:18:53.757506.
+ * Configuracao modular gerada automaticamente pelo GODstein Studio em 2026-12-14T04:21:04.417445.
  */
 public final class BuildConfigPatches {
-    public static final String STUDIO_VERSION = "1.0.0";
+    public static final String STUDIO_VERSION = "1.1.0";
     public static final String CURATOR_USER = "ferzferax";
     public static final String CURATOR_GITHUB = "https://github.com/ferzferax";
 

@@ -7,6 +7,32 @@
 
 ---
 
+## Globe-OF Domination (Fork) — Registro de Trabalho
+
+**Fork:** `elogog129-arch/globe-of-domination-launcher`  
+**Pacote do app do fork:** `com.globeofdomination.launcher`  
+**Label:** `Globe-OF Domination`  
+**Versão:** `1.1.0-globe-of-domination`
+
+### Concluído no fork
+
+- [x] Identidade própria do app: pacote renomeado de `com.ferzferaz.godstein` para `com.globeofdomination.launcher` (manifest, fontes, catálogo do Acervo e Studio), permitindo instalação lado a lado com o GODstein original.
+- [x] Registro HOME completo: `MAIN` + `HOME` + `DEFAULT` + `LAUNCHER` no `AndroidManifest.xml`, com `singleTask`, `clearTaskOnLaunch` e `stateNotNeeded` (comportamento correto de launcher ao pressionar Home e após o sistema encerrar o processo).
+- [x] Prompt de launcher padrão no primeiro uso + botão **Definir como Launcher Padrão** no painel `⚡ Globe` (abre `Settings.ACTION_HOME_SETTINGS`).
+- [x] Acesso nativo ao papel de parede: botão **Alterar Papel de Parede** no painel `⚡ Globe` (`ACTION_CHANGE_WALLPAPER` no Android 8.1+, fallback `ACTION_WALLPAPER_SETTINGS`).
+- [x] Persistência de todas as configurações (toggles do painel, dock fixado, prompt já exibido) via `SharedPreferences` (`globe_prefs`), sobrevivendo a morte do processo e reinício do aparelho.
+- [x] `onNewIntent` fecha a gaveta ao voltar para a Home; receiver de instalação/remoção de apps registrado como `RECEIVER_NOT_EXPORTED`.
+- [x] Studio (`godstein_studio.py`) parametrizado pelo `skeleton_package` do catálogo, gerando `dist/Globe_OF_Domination.apk` e bundle Morphe compatível com o novo pacote.
+- [x] Toda a funcionalidade original do GODstein preservada: Esfera Holo 3D, Dock limpo, Gaveta com teclado automático e Auto-Launch, créditos open-source e zero telemetria.
+
+### Pendente no fork
+
+- [ ] Recompilar o APK do fork (`python godstein_studio.py --build`) — requer JDK 17 + Android SDK 36 + `uber-apk-signer` (o APK antigo `dist/GODstein_Launcher.apk` foi removido por se referir ao pacote anterior).
+- [ ] Testes em hardware real (seleção como padrão, botão Home, reinício do aparelho, recuperação de processo).
+- [ ] Widgets via `AppWidgetHost` e integração adicional com gestos (próximas etapas do roadmap).
+
+---
+
 ## Status Atual
 
 - [x] Estrutura do estúdio criada em `GODstein - Modular Launcher Studio`
