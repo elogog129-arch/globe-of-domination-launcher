@@ -188,10 +188,7 @@ public class MainActivity extends Activity {
 
     private void openWallpaperPicker() {
         try {
-            String action = Build.VERSION.SDK_INT >= 27
-                ? Settings.ACTION_CHANGE_WALLPAPER
-                : Settings.ACTION_WALLPAPER_SETTINGS;
-            startActivity(new Intent(action));
+            startActivity(new Intent(Intent.ACTION_SET_WALLPAPER));
         } catch (Exception e) {
             Toast.makeText(this, "N\u00e3o foi poss\u00edvel abrir o papel de parede.", Toast.LENGTH_SHORT).show();
         }
