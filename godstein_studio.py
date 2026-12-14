@@ -24,16 +24,19 @@ TOOLS_DIR = os.path.join(STUDIO_DIR, "tools")
 DESKTOP_DIR = os.path.join(os.path.expanduser("~"), "Desktop")
 APKS_DESKTOP_DIR = os.path.join(DESKTOP_DIR, "APKs")
 
-JAVA_EXE = r"C:\Users\ferna\AppData\Local\Programs\jdk-17\bin\java.exe"
-JAVAC_EXE = r"C:\Users\ferna\AppData\Local\Programs\jdk-17\bin\javac.exe"
-AAPT2_EXE = r"C:\Users\ferna\AppData\Local\Android\Sdk\build-tools\36.0.0\aapt2.exe"
-D8_JAR = r"C:\Users\ferna\AppData\Local\Android\Sdk\build-tools\36.0.0\lib\d8.jar"
-ANDROID_JAR = r"C:\Users\ferna\AppData\Local\Android\Sdk\platforms\android-36\android.jar"
+JAVA_EXE = os.environ.get("JAVA_EXE", r"C:\Users\ferna\AppData\Local\Programs\jdk-17\bin\java.exe")
+JAVAC_EXE = os.environ.get("JAVAC_EXE", r"C:\Users\ferna\AppData\Local\Programs\jdk-17\bin\javac.exe")
+AAPT2_EXE = os.environ.get("AAPT2_EXE", r"C:\Users\ferna\AppData\Local\Android\Sdk\build-tools\36.0.0\aapt2.exe")
+D8_JAR = os.environ.get("D8_JAR", r"C:\Users\ferna\AppData\Local\Android\Sdk\build-tools\36.0.0\lib\d8.jar")
+ANDROID_JAR = os.environ.get("ANDROID_JAR", r"C:\Users\ferna\AppData\Local\Android\Sdk\platforms\android-36\android.jar")
 
 BRAIN_SCRATCH = r"C:\Users\ferna\.gemini\antigravity\brain\bbc3d757-ab75-4039-9f5c-5f57229011b3\scratch"
 
 
 def get_tool_jar(name: str) -> str:
+    env_path = os.environ.get("UBER_APK_SIGNER_JAR")
+    if env_path and os.path.exists(env_path):
+        return env_path
     local_path = os.path.join(TOOLS_DIR, name)
     if os.path.exists(local_path):
         return local_path
@@ -404,10 +407,11 @@ def cmd_build():
 
     targets = [
         os.path.join(DIST_DIR, "Globe_OF_Domination.apk"),
-        os.path.join(DESKTOP_DIR, "Globe_OF_Domination.apk"),
     ]
-    if os.path.exists(APKS_DESKTOP_DIR):
-        targets.append(os.path.join(APKS_DESKTOP_DIR, "Globe_OF_Domination.apk"))
+    if os.path.isdir(DESKTOP_DIR):
+        targets.append(os.path.join(DESKTOP_DIR, "Globe_OF_Domination.apk"))
+        if os.path.exists(APKS_DESKTOP_DIR):
+            targets.append(os.path.join(APKS_DESKTOP_DIR, "Globe_OF_Domination.apk"))
 
     for t in targets:
         shutil.copy2(signed_apk, t)
