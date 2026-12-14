@@ -24,16 +24,19 @@ TOOLS_DIR = os.path.join(STUDIO_DIR, "tools")
 DESKTOP_DIR = os.path.join(os.path.expanduser("~"), "Desktop")
 APKS_DESKTOP_DIR = os.path.join(DESKTOP_DIR, "APKs")
 
-JAVA_EXE = r"C:\Users\ferna\AppData\Local\Programs\jdk-17\bin\java.exe"
-JAVAC_EXE = r"C:\Users\ferna\AppData\Local\Programs\jdk-17\bin\javac.exe"
-AAPT2_EXE = r"C:\Users\ferna\AppData\Local\Android\Sdk\build-tools\36.0.0\aapt2.exe"
-D8_JAR = r"C:\Users\ferna\AppData\Local\Android\Sdk\build-tools\36.0.0\lib\d8.jar"
-ANDROID_JAR = r"C:\Users\ferna\AppData\Local\Android\Sdk\platforms\android-36\android.jar"
+JAVA_EXE = os.environ.get("JAVA_EXE", r"C:\Users\ferna\AppData\Local\Programs\jdk-17\bin\java.exe")
+JAVAC_EXE = os.environ.get("JAVAC_EXE", r"C:\Users\ferna\AppData\Local\Programs\jdk-17\bin\javac.exe")
+AAPT2_EXE = os.environ.get("AAPT2_EXE", r"C:\Users\ferna\AppData\Local\Android\Sdk\build-tools\36.0.0\aapt2.exe")
+D8_JAR = os.environ.get("D8_JAR", r"C:\Users\ferna\AppData\Local\Android\Sdk\build-tools\36.0.0\lib\d8.jar")
+ANDROID_JAR = os.environ.get("ANDROID_JAR", r"C:\Users\ferna\AppData\Local\Android\Sdk\platforms\android-36\android.jar")
 
 BRAIN_SCRATCH = r"C:\Users\ferna\.gemini\antigravity\brain\bbc3d757-ab75-4039-9f5c-5f57229011b3\scratch"
 
 
 def get_tool_jar(name: str) -> str:
+    env_path = os.environ.get("UBER_APK_SIGNER_JAR")
+    if env_path and os.path.exists(env_path):
+        return env_path
     local_path = os.path.join(TOOLS_DIR, name)
     if os.path.exists(local_path):
         return local_path
@@ -178,7 +181,7 @@ def generate_build_config(cat: dict):
                     f'        ));'
                 )
 
-    java_src = f"""package com.ferzferaz.godstein;
+    java_src = f"""package {cat['skeleton_package']};
 
 import java.util.ArrayList;
 import java.util.List;
@@ -220,7 +223,7 @@ public final class BuildConfigPatches {{
     }}
 }}
 """
-    target = os.path.join(SKELETON_DIR, "src", "com", "ferzferaz", "godstein", "BuildConfigPatches.java")
+    target = os.path.join(SKELETON_DIR, "src", *cat["skeleton_package"].split("."), "BuildConfigPatches.java")
     with open(target, "w", encoding="utf-8") as f:
         f.write(java_src)
     print(f"Gerado BuildConfigPatches.java com {len(credits_lines)} entradas de creditos.")
@@ -230,12 +233,12 @@ def export_morphe_bundle(cat: dict):
     os.makedirs(MORPHE_DIR, exist_ok=True)
     bundle = {
         "schema": "morphe-patches-bundle/v1",
-        "bundleName": "GODstein Modular Launcher Patches",
+        "bundleName": "Globe-OF Domination Modular Launcher Patches",
         "author": cat["curator"],
         "authorGithub": cat["curator_github"],
         "generatedAt": datetime.now().isoformat(),
         "compatiblePackages": [
-            {"name": cat["skeleton_package"], "versions": ["1.0.0-godstein"]},
+            {"name": cat["skeleton_package"], "versions": ["1.1.0-globe-of-domination"]},
             {"name": "com.atlantis.launcher", "versions": ["any"]},
         ],
         "patches": [],
@@ -403,11 +406,12 @@ def cmd_build():
     signed_apk = signed_candidates[0]
 
     targets = [
-        os.path.join(DIST_DIR, "GODstein_Launcher.apk"),
-        os.path.join(DESKTOP_DIR, "GODstein_Launcher.apk"),
+        os.path.join(DIST_DIR, "Globe_OF_Domination.apk"),
     ]
-    if os.path.exists(APKS_DESKTOP_DIR):
-        targets.append(os.path.join(APKS_DESKTOP_DIR, "GODstein_Launcher.apk"))
+    if os.path.isdir(DESKTOP_DIR):
+        targets.append(os.path.join(DESKTOP_DIR, "Globe_OF_Domination.apk"))
+        if os.path.exists(APKS_DESKTOP_DIR):
+            targets.append(os.path.join(APKS_DESKTOP_DIR, "Globe_OF_Domination.apk"))
 
     for t in targets:
         shutil.copy2(signed_apk, t)
@@ -417,7 +421,8 @@ def cmd_build():
 
 
 def cmd_install():
-    apk_path = os.path.join(DESKTOP_DIR, "GODstein_Launcher.apk")
+    cat = load_catalog()
+    apk_path = os.path.join(DESKTOP_DIR, "Globe_OF_Domination.apk")
     if not os.path.exists(apk_path):
         apk_path = cmd_build()
 
@@ -435,8 +440,8 @@ def cmd_install():
     print(f"Instalando {apk_path} em {serial}...")
     run_step(["adb", "-s", serial, "install", "-r", apk_path], "adb install")
     run_step(
-        ["adb", "-s", serial, "shell", "am", "start", "-n", "com.ferzferaz.godstein/.MainActivity"],
-        "launch GODstein",
+        ["adb", "-s", serial, "shell", "am", "start", "-n", f"{cat['skeleton_package']}/.MainActivity"],
+        "launch Globe-OF Domination",
     )
 
 
